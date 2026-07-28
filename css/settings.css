@@ -1,0 +1,211 @@
+.settings-panel {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: min(90vh, 640px);
+  display: flex;
+  flex-direction: column;
+  background: var(--modal-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--modal-shadow);
+  overflow: hidden;
+}
+
+.settings-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-8) var(--space-6);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.settings-header-text {
+  min-width: 0;
+}
+
+.settings-panel-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.settings-panel-subtitle {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.settings-layout {
+  display: flex;
+  gap: var(--space-7);
+  min-height: 0;
+  flex: 1;
+  padding: var(--space-6) var(--space-8) var(--space-8);
+  overflow: hidden;
+}
+
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 148px;
+  flex-shrink: 0;
+}
+
+.settings-nav-btn {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
+}
+
+.settings-nav-btn:hover {
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+.settings-nav-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.settings-nav-btn.is-active {
+  background: var(--surface-muted);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.settings-content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding-right: var(--space-1);
+}
+
+.settings-section {
+  display: block;
+}
+
+.settings-section[hidden] {
+  display: none;
+}
+
+.settings-section-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.settings-section-desc {
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.settings-group {
+  margin-bottom: var(--space-7);
+}
+
+.settings-group:last-child {
+  margin-bottom: 0;
+}
+
+.settings-group-title {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.settings-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.bg-image-preview {
+  margin-top: var(--space-3);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  max-height: 120px;
+}
+
+.bg-image-preview img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+.shortcut-preview {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-7);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+
+.shortcut-preview-box {
+  width: 88px;
+  height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  border: 1px solid var(--shortcut-border-color);
+  border-radius: var(--shortcut-border-radius);
+  padding: var(--shortcut-padding);
+  background: var(--surface);
+}
+
+.shortcut-preview-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background: var(--btn-primary);
+  opacity: 0.85;
+}
+
+.shortcut-preview-label {
+  font-size: var(--shortcut-font-size);
+  line-height: 1.2;
+  color: var(--shortcut-font-color);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .settings-layout {
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .settings-nav {
+    flex-direction: row;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: var(--space-1);
+  }
+
+  .settings-nav-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}

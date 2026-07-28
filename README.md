@@ -6,13 +6,13 @@ A minimal Chrome extension that replaces the new tab page with a full-viewport s
 
 - **Full-viewport grid** — shortcut slots cover the entire new tab page (default 12×6)
 - Hover any empty cell to reveal **+** and add a shortcut (name + URL); toggle with the button above settings (bottom-right)
-- Filled slots show the site favicon and label
+- Filled slots show the site favicon (with letter fallback) and label
 - Hover a filled slot to remove it with **×**
 - **Settings** (bottom-right button):
-  - **Background** — viewport background color and optional background image
-  - **Grid** — columns (3–16) and rows (2–12); cells scale to fill the screen
-  - **Shortcuts** — border color, border radius, padding, font size, and font color for filled shortcuts
-  - **Click behavior** — single-click or double-click to open shortcuts
+  - **Appearance** — background color and optional background image
+  - **Layout** — columns (3–16) and rows (2–12); cells scale to fill the screen
+  - **Shortcuts** — box style (border, radius, padding) and label style (size, color) with live preview
+  - **Behavior** — single-click or double-click to open; toggle add-on-hover
 - Shortcuts and settings persist via `chrome.storage.local`
 
 ## Install (load unpacked)
@@ -30,20 +30,36 @@ A minimal Chrome extension that replaces the new tab page with a full-viewport s
 3. Enter a name and URL (e.g. `GitHub` and `github.com`)
 4. Click **Save**
 5. Click (or double-click, per settings) the shortcut to open it in a new tab
-6. Use the **settings** button (bottom-right) to customize background, grid size, shortcut style, and click behavior
+6. Use the **settings** button (bottom-right) to customize appearance, layout, shortcut style, and behavior
 
 ## Grid resize behavior
 
 Shortcuts are stored by slot index. If you shrink the grid, shortcuts in hidden slots are kept in storage and reappear when you expand the grid again.
 
-## Files
+## Project structure
 
-| File | Purpose |
-|------|---------|
-| `manifest.json` | Extension manifest (MV3, new tab override) |
-| `newtab.html` | New tab page, add-shortcut modal, settings modal |
-| `newtab.css` | Full-viewport grid and UI styles |
-| `newtab.js` | Storage, settings, rendering, interactions |
+```text
+yms-tabrr/
+  manifest.json
+  newtab.html
+  css/
+    main.css          # entry stylesheet
+    tokens.css        # design tokens
+    base.css
+    grid.css
+    fab.css
+    controls.css
+    modals.css
+    settings.css
+  js/
+    main.js           # entry script
+    constants.js
+    utils.js
+    storage.js
+    grid.js
+    modals.js
+    settings-ui.js
+```
 
 ## Notes
 

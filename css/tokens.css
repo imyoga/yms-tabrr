@@ -1,0 +1,73 @@
+:root {
+  /* Colors */
+  --text: #1a1f2e;
+  --text-muted: #5c6578;
+  --surface: #ffffff;
+  --surface-muted: #eef2f7;
+  --surface-hover: #e2e8f0;
+  --border: #d4dbe5;
+  --page-bg: #e8eef4;
+  --danger: #c0392b;
+  --slot-hover: rgba(26, 31, 46, 0.08);
+  --slot-outline: rgba(26, 31, 46, 0.18);
+  --backdrop: rgba(26, 31, 46, 0.35);
+  --fab-bg: rgba(26, 31, 46, 0.12);
+  --fab-bg-hover: rgba(26, 31, 46, 0.2);
+  --remove-bg: rgba(26, 31, 46, 0.72);
+  --focus-ring: rgba(45, 90, 142, 0.35);
+
+  /* Buttons */
+  --btn-primary: #2d5a8e;
+  --btn-primary-hover: #234a75;
+
+  /* Modal */
+  --modal-bg: var(--surface);
+  --modal-shadow: 0 12px 40px rgba(26, 31, 46, 0.14);
+
+  /* Typography */
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 18px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 20px;
+  --space-8: 24px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 50%;
+
+  /* Motion */
+  --duration-fast: 0.15s;
+  --duration-normal: 0.2s;
+  --ease: ease;
+
+  /* Grid (runtime) */
+  --grid-cols: 12;
+  --grid-rows: 6;
+
+  /* Shortcut style (runtime) */
+  --shortcut-border-color: #d4dbe5;
+  --shortcut-border-radius: 8px;
+  --shortcut-padding: 8px;
+  --shortcut-font-size: 11px;
+  --shortcut-font-color: #1a1f2e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-normal: 0.01ms;
+  }
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>New Tab</title>
-  <link rel="stylesheet" href="newtab.css">
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
   <main class="page">
@@ -12,10 +12,21 @@
   </main>
 
   <div class="fab-stack">
-    <button id="hover-toggle-btn" class="fab-btn hover-toggle-btn is-active" type="button" aria-label="Toggle add shortcut on hover" aria-pressed="true">
-    </button>
-    <button id="settings-btn" class="fab-btn settings-btn" type="button" aria-label="Settings">
-    </button>
+    <button
+      id="hover-toggle-btn"
+      class="fab-btn hover-toggle-btn is-active"
+      type="button"
+      aria-label="Toggle add shortcut on hover"
+      aria-pressed="true"
+      title="Add on hover: on"
+    ></button>
+    <button
+      id="settings-btn"
+      class="fab-btn settings-btn"
+      type="button"
+      aria-label="Settings"
+      title="Settings"
+    ></button>
   </div>
 
   <div id="modal" class="modal" hidden>
@@ -30,6 +41,7 @@
         <label class="field">
           <span class="field-label">URL</span>
           <input id="url-input" type="text" name="url" placeholder="e.g. github.com" required autocomplete="off">
+          <p id="url-error" class="field-error" hidden>Enter a valid URL.</p>
         </label>
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" data-action="cancel-add">Cancel</button>
@@ -42,93 +54,173 @@
   <div id="settings-modal" class="modal" hidden>
     <div class="modal-backdrop" data-action="close-settings"></div>
     <div class="settings-panel" role="dialog" aria-labelledby="settings-title" aria-modal="true">
-      <h2 id="settings-title" class="settings-panel-title">Settings</h2>
+      <header class="settings-header">
+        <div class="settings-header-text">
+          <h2 id="settings-title" class="settings-panel-title">Settings</h2>
+          <p class="settings-panel-subtitle">Changes apply instantly</p>
+        </div>
+        <button
+          id="close-settings-btn"
+          class="btn-icon"
+          type="button"
+          aria-label="Close settings"
+          data-action="close-settings"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </header>
+
       <div class="settings-layout">
         <nav class="settings-nav" aria-label="Settings sections">
-          <button type="button" class="settings-nav-btn is-active" data-section="background">Background</button>
-          <button type="button" class="settings-nav-btn" data-section="grid">Grid</button>
-          <button type="button" class="settings-nav-btn" data-section="shortcuts">Shortcuts</button>
-          <button type="button" class="settings-nav-btn" data-section="click-behavior">Click behavior</button>
+          <button type="button" class="settings-nav-btn is-active" data-section="appearance" aria-selected="true">Appearance</button>
+          <button type="button" class="settings-nav-btn" data-section="layout" aria-selected="false">Layout</button>
+          <button type="button" class="settings-nav-btn" data-section="shortcuts" aria-selected="false">Shortcuts</button>
+          <button type="button" class="settings-nav-btn" data-section="behavior" aria-selected="false">Behavior</button>
         </nav>
+
         <div class="settings-content">
-          <section id="section-background" class="settings-section is-active">
-            <h3 class="settings-section-title">Background</h3>
-            <p class="settings-section-desc">Set a background color and optional image for the viewport.</p>
-            <label class="field">
-              <span class="field-label">Background color</span>
-              <div class="color-picker-row">
-                <input id="bg-color-input" type="color" value="#e8eef4">
-                <input id="bg-color-hex" type="text" class="color-hex-input" value="#e8eef4" maxlength="7" spellcheck="false">
+          <section id="section-appearance" class="settings-section is-active">
+            <h3 class="settings-section-title">Appearance</h3>
+            <p class="settings-section-desc">Customize the new tab background.</p>
+
+            <div class="settings-fields">
+              <label class="field">
+                <span class="field-label">Background color</span>
+                <div class="color-picker-row">
+                  <input id="bg-color-input" type="color" value="#e8eef4">
+                  <input id="bg-color-hex" type="text" class="color-hex-input" value="#e8eef4" maxlength="7" spellcheck="false">
+                </div>
+              </label>
+
+              <div class="field">
+                <span class="field-label">Background image</span>
+                <div class="file-input-row">
+                  <input id="bg-image-input" type="file" accept="image/*">
+                  <label for="bg-image-input" class="btn btn-secondary btn-small">Choose image</label>
+                </div>
+                <div id="bg-image-preview" class="bg-image-preview" hidden>
+                  <img id="bg-image-preview-img" alt="Background preview">
+                </div>
+                <button id="bg-image-remove" type="button" class="btn btn-secondary btn-small" hidden>Remove image</button>
               </div>
-            </label>
-            <label class="field">
-              <span class="field-label">Background image</span>
-              <input id="bg-image-input" type="file" accept="image/*">
-            </label>
-            <div id="bg-image-preview" class="bg-image-preview" hidden>
-              <img id="bg-image-preview-img" alt="Background preview">
             </div>
-            <button id="bg-image-remove" type="button" class="btn btn-secondary btn-small" hidden>Remove image</button>
           </section>
-          <section id="section-grid" class="settings-section" hidden>
-            <h3 class="settings-section-title">Grid size</h3>
+
+          <section id="section-layout" class="settings-section" hidden>
+            <h3 class="settings-section-title">Layout</h3>
             <p class="settings-section-desc">Adjust columns and rows. Cells scale to fill the viewport.</p>
-            <label class="field">
-              <span class="field-label">Columns (3–16)</span>
-              <input id="grid-cols-input" type="range" min="3" max="16" value="12">
-              <span id="grid-cols-value" class="range-value">12</span>
-            </label>
-            <label class="field">
-              <span class="field-label">Rows (2–12)</span>
-              <input id="grid-rows-input" type="range" min="2" max="12" value="6">
-              <span id="grid-rows-value" class="range-value">6</span>
-            </label>
+
+            <div class="settings-fields">
+              <label class="field">
+                <span class="field-label">Columns (3–16)</span>
+                <div class="range-row">
+                  <input id="grid-cols-input" type="range" min="3" max="16" value="12">
+                  <span id="grid-cols-value" class="range-value">12</span>
+                </div>
+              </label>
+              <label class="field">
+                <span class="field-label">Rows (2–12)</span>
+                <div class="range-row">
+                  <input id="grid-rows-input" type="range" min="2" max="12" value="6">
+                  <span id="grid-rows-value" class="range-value">6</span>
+                </div>
+              </label>
+            </div>
           </section>
+
           <section id="section-shortcuts" class="settings-section" hidden>
-            <h3 class="settings-section-title">Shortcut style</h3>
-            <p class="settings-section-desc">Customize how added shortcuts look in the grid.</p>
-            <label class="field">
-              <span class="field-label">Border color</span>
-              <div class="color-picker-row">
-                <input id="shortcut-border-color-input" type="color" value="#d4dbe5">
-                <input id="shortcut-border-color-hex" type="text" class="color-hex-input" value="#d4dbe5" maxlength="7" spellcheck="false">
+            <h3 class="settings-section-title">Shortcuts</h3>
+            <p class="settings-section-desc">Customize how shortcuts look in the grid.</p>
+
+            <div class="settings-group">
+              <h4 class="settings-group-title">Preview</h4>
+              <div class="shortcut-preview" aria-hidden="true">
+                <div class="shortcut-preview-box">
+                  <span class="shortcut-preview-icon"></span>
+                  <span class="shortcut-preview-label">Example</span>
+                </div>
               </div>
-            </label>
-            <label class="field">
-              <span class="field-label">Border radius (0–24px)</span>
-              <input id="shortcut-radius-input" type="range" min="0" max="24" value="8">
-              <span id="shortcut-radius-value" class="range-value">8px</span>
-            </label>
-            <label class="field">
-              <span class="field-label">Padding inside box (0–24px)</span>
-              <input id="shortcut-padding-input" type="range" min="0" max="24" value="8">
-              <span id="shortcut-padding-value" class="range-value">8px</span>
-            </label>
-            <label class="field">
-              <span class="field-label">Font size (8–20px)</span>
-              <input id="shortcut-font-size-input" type="range" min="8" max="20" value="11">
-              <span id="shortcut-font-size-value" class="range-value">11px</span>
-            </label>
-            <label class="field">
-              <span class="field-label">Font color</span>
-              <div class="color-picker-row">
-                <input id="shortcut-font-color-input" type="color" value="#1a1f2e">
-                <input id="shortcut-font-color-hex" type="text" class="color-hex-input" value="#1a1f2e" maxlength="7" spellcheck="false">
+            </div>
+
+            <div class="settings-group">
+              <h4 class="settings-group-title">Box</h4>
+              <div class="settings-fields">
+                <label class="field">
+                  <span class="field-label">Border color</span>
+                  <div class="color-picker-row">
+                    <input id="shortcut-border-color-input" type="color" value="#d4dbe5">
+                    <input id="shortcut-border-color-hex" type="text" class="color-hex-input" value="#d4dbe5" maxlength="7" spellcheck="false">
+                  </div>
+                </label>
+                <label class="field">
+                  <span class="field-label">Border radius (0–24px)</span>
+                  <div class="range-row">
+                    <input id="shortcut-radius-input" type="range" min="0" max="24" value="8">
+                    <span id="shortcut-radius-value" class="range-value">8px</span>
+                  </div>
+                </label>
+                <label class="field">
+                  <span class="field-label">Padding (0–24px)</span>
+                  <div class="range-row">
+                    <input id="shortcut-padding-input" type="range" min="0" max="24" value="8">
+                    <span id="shortcut-padding-value" class="range-value">8px</span>
+                  </div>
+                </label>
               </div>
-            </label>
+            </div>
+
+            <div class="settings-group">
+              <h4 class="settings-group-title">Label</h4>
+              <div class="settings-fields">
+                <label class="field">
+                  <span class="field-label">Font size (8–20px)</span>
+                  <div class="range-row">
+                    <input id="shortcut-font-size-input" type="range" min="8" max="20" value="11">
+                    <span id="shortcut-font-size-value" class="range-value">11px</span>
+                  </div>
+                </label>
+                <label class="field">
+                  <span class="field-label">Font color</span>
+                  <div class="color-picker-row">
+                    <input id="shortcut-font-color-input" type="color" value="#1a1f2e">
+                    <input id="shortcut-font-color-hex" type="text" class="color-hex-input" value="#1a1f2e" maxlength="7" spellcheck="false">
+                  </div>
+                </label>
+              </div>
+            </div>
           </section>
-          <section id="section-click-behavior" class="settings-section" hidden>
-            <h3 class="settings-section-title">Click behavior</h3>
-            <p class="settings-section-desc">Choose how shortcuts open when activated.</p>
-            <div class="radio-group">
-              <label class="radio-option">
-                <input type="radio" name="click-behavior" value="single" checked>
-                <span>Single click to open</span>
-              </label>
-              <label class="radio-option">
-                <input type="radio" name="click-behavior" value="double">
-                <span>Double click to open</span>
-              </label>
+
+          <section id="section-behavior" class="settings-section" hidden>
+            <h3 class="settings-section-title">Behavior</h3>
+            <p class="settings-section-desc">Control how you interact with shortcuts.</p>
+
+            <div class="settings-fields">
+              <div class="field">
+                <span class="field-label">Open shortcut</span>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="click-behavior" value="single" checked>
+                    <span>Single click to open</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="click-behavior" value="double">
+                    <span>Double click to open</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="toggle-field">
+                <div class="toggle-field-label">
+                  <span class="toggle-field-title">Show + on empty hover</span>
+                  <span class="toggle-field-desc">Reveal the add button when hovering empty cells.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input id="empty-slot-hover-input" type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
             </div>
           </section>
         </div>
@@ -136,6 +228,6 @@
     </div>
   </div>
 
-  <script src="newtab.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
