@@ -176,14 +176,24 @@
   height: 72px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
+  align-items: stretch;
+  justify-content: stretch;
   box-sizing: border-box;
   border: 1px solid var(--shortcut-border-color);
   border-radius: var(--shortcut-border-radius);
-  padding: var(--shortcut-padding);
+  padding: 0;
   background: var(--surface);
+  overflow: hidden;
+}
+
+.shortcut-preview-icon-area {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--shortcut-padding);
+  box-sizing: border-box;
 }
 
 .shortcut-preview-icon {
@@ -192,9 +202,11 @@
   border-radius: var(--radius-sm);
   background: var(--btn-primary);
   opacity: 0.85;
+  flex-shrink: 0;
 }
 
 .shortcut-preview-label {
+  flex: 0 0 auto;
   font-size: var(--shortcut-font-size);
   line-height: 1.2;
   color: var(--shortcut-font-color);
@@ -202,6 +214,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-align: center;
+  padding: 0 var(--space-2) var(--shortcut-label-gap);
+  box-sizing: border-box;
 }
 
 @media (max-width: 520px) {

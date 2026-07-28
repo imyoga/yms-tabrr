@@ -65,6 +65,7 @@
   --shortcut-border-color: #d4dbe5;
   --shortcut-border-radius: 8px;
   --shortcut-padding: 8px;
+  --shortcut-label-gap: 4px;
   --grid-gap: 0px;
   --shortcut-font-size: 11px;
   --shortcut-font-color: #1a1f2e;

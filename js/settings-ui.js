@@ -103,7 +103,11 @@ function updateShortcutPreview() {
 
   previewBox.style.borderColor = borderColor;
   previewBox.style.borderRadius = `${settings.shortcutBorderRadius}px`;
-  previewBox.style.padding = `${settings.shortcutPadding}px`;
+
+  const iconArea = previewBox.querySelector('.shortcut-preview-icon-area');
+  if (iconArea) {
+    iconArea.style.padding = `${settings.shortcutPadding}px`;
+  }
 
   const label = previewBox.querySelector('.shortcut-preview-label');
   if (label) {

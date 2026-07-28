@@ -108,14 +108,24 @@ body.is-dragging .slot--filled {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
+  align-items: stretch;
+  justify-content: stretch;
   box-sizing: border-box;
   border: 1px solid var(--shortcut-border-color);
   border-radius: var(--shortcut-border-radius);
-  padding: var(--shortcut-padding);
+  padding: 0;
   overflow: hidden;
+}
+
+.slot-icon-area {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--shortcut-padding);
+  box-sizing: border-box;
 }
 
 .slot--filled:hover .slot-box,
@@ -128,7 +138,7 @@ body.is-dragging .slot--filled {
   min-width: 0;
   min-height: 0;
   max-width: 100%;
-  max-height: calc(100% - 1.2em);
+  max-height: 100%;
   border-radius: var(--radius-sm);
   align-self: center;
 }
@@ -165,7 +175,7 @@ body.is-dragging .slot--filled {
   width: auto;
   aspect-ratio: 1;
   max-width: 100%;
-  max-height: calc(100% - 1.2em);
+  max-height: 100%;
   border-radius: var(--radius-sm);
   background: var(--slot-hover);
   color: var(--shortcut-icon-color, var(--shortcut-font-color));
@@ -184,7 +194,8 @@ body.is-dragging .slot--filled {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding: 0;
+  padding: 0 var(--space-2) var(--shortcut-label-gap);
+  box-sizing: border-box;
 }
 
 .slot-edit {

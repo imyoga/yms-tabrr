@@ -216,13 +216,17 @@ function createFilledSlot(shortcut, index) {
   const box = document.createElement('div');
   box.className = 'slot-box';
 
+  const iconArea = document.createElement('div');
+  iconArea.className = 'slot-icon-area';
+
   const icon = createShortcutIconElement(shortcut);
+  iconArea.appendChild(icon);
 
   const label = document.createElement('span');
   label.className = 'slot-label';
   label.textContent = shortcut.title;
 
-  box.appendChild(icon);
+  box.appendChild(iconArea);
   box.appendChild(label);
   slot.appendChild(box);
   bindFilledSlot(slot, shortcut, index);
