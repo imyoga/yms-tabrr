@@ -26,6 +26,7 @@
 
   /* Modal */
   --modal-bg: var(--surface);
+  --modal-icon-color: var(--text);
   --modal-shadow: 0 12px 40px rgba(26, 31, 46, 0.14);
 
   /* Typography */

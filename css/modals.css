@@ -200,7 +200,7 @@
 }
 
 .icon-picker-preview-icon.slot-icon--brand {
-  background-color: var(--shortcut-icon-color, var(--shortcut-font-color));
+  background-color: var(--modal-icon-color);
 }
 
 .icon-picker-option-icon {
@@ -209,7 +209,7 @@
 }
 
 .icon-picker-option-icon.slot-icon--brand {
-  background-color: var(--shortcut-icon-color, var(--shortcut-font-color));
+  background-color: var(--modal-icon-color);
 }
 
 .modal-actions {
