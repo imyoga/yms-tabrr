@@ -5,6 +5,7 @@ import { openModal, closeModal, isModalOpen } from './modals.js';
 import { normalizeUrl, isValidUrl } from './utils.js';
 import { loadIconIndex, autoResolveIconFields, resolveSlug } from './icons.js';
 import { initIconPicker, setIconPickerState, getIconPickerState } from './icon-picker.js';
+import { bindPresetsUI, closePresetsModal } from './presets-ui.js';
 
 let activeSlotIndex = null;
 let modalMode = 'add';
@@ -20,6 +21,7 @@ const urlErrorEl = document.getElementById('url-error');
 
 const settingsModalEl = document.getElementById('settings-modal');
 const settingsPanelEl = settingsModalEl.querySelector('.settings-panel');
+const presetsModalEl = document.getElementById('presets-modal');
 
 function clearUrlError() {
   urlErrorEl.hidden = true;
@@ -161,6 +163,8 @@ function bindGlobalEvents() {
 
     if (isModalOpen(shortcutModalEl)) {
       closeShortcutModal();
+    } else if (isModalOpen(presetsModalEl)) {
+      closePresetsModal();
     } else if (isModalOpen(settingsModalEl)) {
       closeSettingsModal();
     }
@@ -238,6 +242,8 @@ async function init() {
     onOpenSettings: openSettingsModal,
     onCloseSettings: closeSettingsModal,
   });
+
+  bindPresetsUI();
 
   bindGlobalEvents();
 }

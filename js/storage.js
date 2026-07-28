@@ -56,7 +56,20 @@ function normalizeShortcuts(data) {
   }
 
   return data.map((item) => {
-    if (!item || !item.url || !item.title) {
+    if (!item) {
+      return null;
+    }
+
+    if (item.type === 'preset' && typeof item.preset === 'string') {
+      return {
+        id: item.id || `preset-${item.preset}`,
+        type: 'preset',
+        preset: item.preset,
+        title: typeof item.title === 'string' ? item.title : item.preset,
+      };
+    }
+
+    if (!item.url || !item.title) {
       return null;
     }
 

@@ -21,6 +21,13 @@
       title="Add on hover: on"
     ></button>
     <button
+      id="presets-btn"
+      class="fab-btn presets-btn"
+      type="button"
+      aria-label="Widgets"
+      title="Widgets"
+    ></button>
+    <button
       id="settings-btn"
       class="fab-btn settings-btn"
       type="button"
@@ -72,6 +79,19 @@
           <button type="submit" class="btn btn-primary">Save</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <div id="presets-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-action="close-presets"></div>
+    <div class="modal-panel" role="dialog" aria-labelledby="presets-modal-title" aria-modal="true">
+      <h2 id="presets-modal-title" class="modal-title">Widgets</h2>
+      <p class="modal-subtitle">Enable system shortcuts like clock and weather. They appear in the first empty grid cell.</p>
+      <p id="presets-error" class="presets-error" hidden></p>
+      <div id="presets-list" class="presets-list"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-action="close-presets">Close</button>
+      </div>
     </div>
   </div>
 

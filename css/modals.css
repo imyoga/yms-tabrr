@@ -68,6 +68,13 @@
   font-weight: 600;
 }
 
+.modal-subtitle {
+  margin: calc(-1 * var(--space-4)) 0 var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 .modal-form {
   display: flex;
   flex-direction: column;

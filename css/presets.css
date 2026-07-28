@@ -1,0 +1,50 @@
+.presets-btn::after {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v8M8 12h8'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v8M8 12h8'/%3E%3C/svg%3E");
+}
+
+.presets-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.presets-error {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
+
+.slot--preset {
+  cursor: default;
+}
+
+.slot--preset .slot-box {
+  cursor: default;
+}
+
+.slot--preset:hover .slot-box,
+.slot--preset:focus-visible .slot-box {
+  background: transparent;
+}
+
+.preset-clock-display {
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+
+.preset-clock-time {
+  font-size: clamp(14px, 2.5vw, 22px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--shortcut-font-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.preset-clock-date {
+  font-size: clamp(8px, 1.2vw, 10px);
+  line-height: 1.2;
+  color: var(--shortcut-font-color);
+  opacity: 0.75;
+}
