@@ -4,7 +4,7 @@
   display: grid;
   grid-template-columns: repeat(var(--grid-cols), 1fr);
   grid-template-rows: repeat(var(--grid-rows), 1fr);
-  gap: 0;
+  gap: var(--grid-gap);
 }
 
 .slot {

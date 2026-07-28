@@ -33,6 +33,7 @@ export function normalizeSettings(data) {
   );
   merged.shortcutBorderRadius = clamp(Number(merged.shortcutBorderRadius), 0, 24);
   merged.shortcutPadding = clamp(Number(merged.shortcutPadding), 0, 24);
+  merged.shortcutGap = clamp(Number(merged.shortcutGap), 0, 50);
   merged.shortcutFontSize = clamp(Number(merged.shortcutFontSize), 8, 20);
   merged.shortcutFontColor = normalizeHexColor(
     merged.shortcutFontColor,

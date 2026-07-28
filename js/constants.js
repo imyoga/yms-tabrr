@@ -10,6 +10,7 @@ export const DEFAULT_SETTINGS = {
   shortcutBorderColor: '#d4dbe5',
   shortcutBorderRadius: 8,
   shortcutPadding: 8,
+  shortcutGap: 0,
   shortcutFontSize: 11,
   shortcutFontColor: '#1a1f2e',
   emptySlotHover: true,

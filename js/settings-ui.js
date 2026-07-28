@@ -31,6 +31,8 @@ const els = {
   shortcutRadiusValue: () => document.getElementById('shortcut-radius-value'),
   shortcutPaddingInput: () => document.getElementById('shortcut-padding-input'),
   shortcutPaddingValue: () => document.getElementById('shortcut-padding-value'),
+  shortcutGapInput: () => document.getElementById('shortcut-gap-input'),
+  shortcutGapValue: () => document.getElementById('shortcut-gap-value'),
   shortcutFontSizeInput: () => document.getElementById('shortcut-font-size-input'),
   shortcutFontSizeValue: () => document.getElementById('shortcut-font-size-value'),
   shortcutFontColorInput: () => document.getElementById('shortcut-font-color-input'),
@@ -103,6 +105,7 @@ export async function applySettingsToDOM() {
     `${settings.shortcutBorderRadius}px`
   );
   document.documentElement.style.setProperty('--shortcut-padding', `${settings.shortcutPadding}px`);
+  document.documentElement.style.setProperty('--grid-gap', `${settings.shortcutGap}px`);
   document.documentElement.style.setProperty('--shortcut-font-size', `${settings.shortcutFontSize}px`);
   document.documentElement.style.setProperty('--shortcut-font-color', settings.shortcutFontColor);
 
@@ -118,6 +121,8 @@ export async function applySettingsToDOM() {
   els.shortcutRadiusValue().textContent = `${settings.shortcutBorderRadius}px`;
   els.shortcutPaddingInput().value = String(settings.shortcutPadding);
   els.shortcutPaddingValue().textContent = `${settings.shortcutPadding}px`;
+  els.shortcutGapInput().value = String(settings.shortcutGap);
+  els.shortcutGapValue().textContent = `${settings.shortcutGap}px`;
   els.shortcutFontSizeInput().value = String(settings.shortcutFontSize);
   els.shortcutFontSizeValue().textContent = `${settings.shortcutFontSize}px`;
   els.shortcutFontColorInput().value = settings.shortcutFontColor;
@@ -190,6 +195,7 @@ function applyCssVarsOnly() {
     `${settings.shortcutBorderRadius}px`
   );
   document.documentElement.style.setProperty('--shortcut-padding', `${settings.shortcutPadding}px`);
+  document.documentElement.style.setProperty('--grid-gap', `${settings.shortcutGap}px`);
   document.documentElement.style.setProperty('--shortcut-font-size', `${settings.shortcutFontSize}px`);
   document.documentElement.style.setProperty('--shortcut-font-color', settings.shortcutFontColor);
   updateShortcutPreview();
@@ -256,6 +262,15 @@ function updateShortcutPaddingLive() {
   settings.shortcutPadding = Number(els.shortcutPaddingInput().value);
   setSettings(normalizeSettings(settings));
   els.shortcutPaddingValue().textContent = `${getSettings().shortcutPadding}px`;
+  applyCssVarsOnly();
+  debouncedPersistSettings();
+}
+
+function updateShortcutGapLive() {
+  const settings = getSettings();
+  settings.shortcutGap = Number(els.shortcutGapInput().value);
+  setSettings(normalizeSettings(settings));
+  els.shortcutGapValue().textContent = `${getSettings().shortcutGap}px`;
   applyCssVarsOnly();
   debouncedPersistSettings();
 }
@@ -362,6 +377,7 @@ export function bindSettingsUI({ onOpenSettings, onCloseSettings }) {
 
   els.shortcutRadiusInput().addEventListener('input', updateShortcutRadiusLive);
   els.shortcutPaddingInput().addEventListener('input', updateShortcutPaddingLive);
+  els.shortcutGapInput().addEventListener('input', updateShortcutGapLive);
   els.shortcutFontSizeInput().addEventListener('input', updateShortcutFontSizeLive);
 
   els.clickBehaviorRadios().forEach((radio) => {
