@@ -73,6 +73,28 @@ body.empty-hover-off .slot-remove {
   display: none;
 }
 
+body:not(.empty-hover-off) .slot--filled {
+  cursor: grab;
+}
+
+body.is-dragging .slot--filled {
+  cursor: grabbing;
+}
+
+.slot--dragging {
+  opacity: 0.45;
+}
+
+.slot--dragging .slot-box {
+  background: transparent;
+}
+
+.slot--drop-target {
+  background: var(--slot-hover);
+  outline: 2px dashed var(--slot-outline);
+  outline-offset: -2px;
+}
+
 .slot--filled {
   cursor: pointer;
   padding: 2px;

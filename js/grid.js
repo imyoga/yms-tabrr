@@ -4,6 +4,10 @@ import { createShortcutIconElement } from './icons.js';
 let openAddModalCallback = null;
 let openEditModalCallback = null;
 
+let dragSourceIndex = null;
+let suppressNextClick = false;
+let currentDropTarget = null;
+
 export function setOpenAddModalCallback(callback) {
   openAddModalCallback = callback;
 }
@@ -12,12 +16,134 @@ export function setOpenEditModalCallback(callback) {
   openEditModalCallback = callback;
 }
 
+function isDragEnabled() {
+  return getSettings().emptySlotHover;
+}
+
 function openShortcut(url) {
   chrome.tabs.create({ url });
 }
 
+function clearDropTargets() {
+  document.querySelectorAll('.slot--drop-target').forEach((slot) => {
+    slot.classList.remove('slot--drop-target');
+  });
+  currentDropTarget = null;
+}
+
+async function moveShortcut(fromIndex, toIndex) {
+  if (fromIndex === toIndex) {
+    return;
+  }
+
+  const shortcuts = getShortcuts();
+  const item = shortcuts[fromIndex];
+
+  if (!item) {
+    return;
+  }
+
+  shortcuts[fromIndex] = shortcuts[toIndex] ?? null;
+  shortcuts[toIndex] = item;
+
+  await saveShortcuts();
+  renderGrid();
+}
+
+function bindSlotDragDrop(slot, index) {
+  if (!isDragEnabled()) {
+    return;
+  }
+
+  if (slot.classList.contains('slot--filled')) {
+    slot.draggable = true;
+  }
+
+  slot.addEventListener('dragstart', (event) => {
+    if (!slot.classList.contains('slot--filled')) {
+      event.preventDefault();
+      return;
+    }
+
+    if (event.target instanceof Element && event.target.closest('.slot-edit, .slot-remove')) {
+      event.preventDefault();
+      return;
+    }
+
+    dragSourceIndex = index;
+    slot.classList.add('slot--dragging');
+    document.body.classList.add('is-dragging');
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', String(index));
+  });
+
+  slot.addEventListener('dragend', () => {
+    dragSourceIndex = null;
+    slot.classList.remove('slot--dragging');
+    document.body.classList.remove('is-dragging');
+    clearDropTargets();
+  });
+
+  slot.addEventListener('dragover', (event) => {
+    if (dragSourceIndex === null) {
+      return;
+    }
+
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+
+    if (index === dragSourceIndex) {
+      slot.classList.remove('slot--drop-target');
+      return;
+    }
+
+    if (currentDropTarget && currentDropTarget !== slot) {
+      currentDropTarget.classList.remove('slot--drop-target');
+    }
+
+    slot.classList.add('slot--drop-target');
+    currentDropTarget = slot;
+  });
+
+  slot.addEventListener('dragleave', (event) => {
+    if (!(event.currentTarget instanceof Element)) {
+      return;
+    }
+
+    const related = event.relatedTarget;
+    if (related instanceof Node && event.currentTarget.contains(related)) {
+      return;
+    }
+
+    event.currentTarget.classList.remove('slot--drop-target');
+    if (currentDropTarget === event.currentTarget) {
+      currentDropTarget = null;
+    }
+  });
+
+  slot.addEventListener('drop', async (event) => {
+    event.preventDefault();
+
+    const fromIndex = dragSourceIndex;
+    clearDropTargets();
+
+    if (fromIndex === null || fromIndex === index) {
+      return;
+    }
+
+    suppressNextClick = true;
+    await moveShortcut(fromIndex, index);
+  });
+}
+
 function bindFilledSlot(slot, shortcut, index) {
-  const openHandler = () => openShortcut(shortcut.url);
+  const openHandler = () => {
+    if (suppressNextClick) {
+      suppressNextClick = false;
+      return;
+    }
+    openShortcut(shortcut.url);
+  };
 
   if (getSettings().clickBehavior === 'double') {
     slot.addEventListener('dblclick', openHandler);
@@ -54,6 +180,7 @@ function bindFilledSlot(slot, shortcut, index) {
 
   slot.appendChild(editBtn);
   slot.appendChild(removeBtn);
+  bindSlotDragDrop(slot, index);
 }
 
 function createEmptySlot(index) {
@@ -73,6 +200,8 @@ function createEmptySlot(index) {
       openAddModalCallback(index);
     }
   });
+
+  bindSlotDragDrop(slot, index);
 
   return slot;
 }

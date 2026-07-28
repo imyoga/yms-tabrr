@@ -307,6 +307,7 @@ async function updateEmptySlotHover(enabled) {
   setSettings(settings);
   await saveSettings();
   applySettingsToDOM();
+  renderGrid();
 }
 
 export async function toggleEmptySlotHover() {

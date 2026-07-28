@@ -8,7 +8,7 @@ A minimal Chrome extension that replaces the new tab page with a full-viewport s
 - Hover any empty cell to reveal **+** and add a shortcut (name + URL); toggle with the button above settings (bottom-right)
 - Filled slots show **bundled brand icons** from [Simple Icons](https://simpleicons.org/) (offline, no network), with letter fallback
 - Auto-match icons from URL domain or shortcut name; search 3,000+ brands or upload a custom image
-- Hover a filled slot to **edit** (pencil) or **remove** (×)
+- Hover a filled slot to **edit** (pencil), **remove** (×), or **drag** to reorder
 - **Settings** (bottom-right button):
   - **Appearance** — background color and optional background image
   - **Layout** — columns (3–16) and rows (2–12); cells scale to fill the screen
