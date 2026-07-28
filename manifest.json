@@ -3,6 +3,9 @@
   "name": "yms-tabrr",
   "version": "1.0.0",
   "description": "A minimal new tab page with a shortcut grid.",
+  "icons": {
+    "128": "icons/icon128.png"
+  },
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
