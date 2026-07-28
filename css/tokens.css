@@ -68,6 +68,7 @@
   --grid-gap: 0px;
   --shortcut-font-size: 11px;
   --shortcut-font-color: #1a1f2e;
+  --shortcut-icon-color: #1a1f2e;
 }
 
 @media (prefers-reduced-motion: reduce) {

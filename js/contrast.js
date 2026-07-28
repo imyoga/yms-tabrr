@@ -8,6 +8,8 @@ const LIGHT_THEME = {
   fabBorder: 'rgba(26, 31, 46, 0.18)',
   fabRing: '#2d5a8e',
   removeBg: 'rgba(26, 31, 46, 0.78)',
+  shortcutBorderColor: 'rgba(26, 31, 46, 0.22)',
+  shortcutFontColor: '#1a1f2e',
 };
 
 const DARK_THEME = {
@@ -20,7 +22,11 @@ const DARK_THEME = {
   fabBorder: 'rgba(255, 255, 255, 0.22)',
   fabRing: '#8cb4e8',
   removeBg: 'rgba(0, 0, 0, 0.62)',
+  shortcutBorderColor: 'rgba(255, 255, 255, 0.28)',
+  shortcutFontColor: '#f4f7fb',
 };
+
+let activeTheme = LIGHT_THEME;
 
 function hexToRgb(hex) {
   const normalized = hex.replace('#', '');
@@ -117,6 +123,7 @@ function sampleImageLuminance(dataUrl) {
 }
 
 function applyTheme(theme, isLight) {
+  activeTheme = theme;
   const root = document.documentElement;
 
   root.style.setProperty('--ui-fg', theme.uiFg);
@@ -133,7 +140,32 @@ function applyTheme(theme, isLight) {
   document.body.classList.toggle('ui-on-dark', !isLight);
 }
 
-export async function updateUiContrast({ bgColor, bgImage }) {
+export function applyShortcutColors({
+  shortcutAutoColors,
+  shortcutBorderColor,
+  shortcutFontColor,
+}) {
+  const root = document.documentElement;
+
+  if (shortcutAutoColors !== false) {
+    root.style.setProperty('--shortcut-border-color', activeTheme.shortcutBorderColor);
+    root.style.setProperty('--shortcut-font-color', activeTheme.shortcutFontColor);
+    root.style.setProperty('--shortcut-icon-color', activeTheme.shortcutFontColor);
+    return;
+  }
+
+  root.style.setProperty('--shortcut-border-color', shortcutBorderColor);
+  root.style.setProperty('--shortcut-font-color', shortcutFontColor);
+  root.style.setProperty('--shortcut-icon-color', shortcutFontColor);
+}
+
+export async function updateUiContrast({
+  bgColor,
+  bgImage,
+  shortcutAutoColors,
+  shortcutBorderColor,
+  shortcutFontColor,
+}) {
   let luminance = getLuminanceFromHex(bgColor);
 
   if (bgImage) {
@@ -143,4 +175,10 @@ export async function updateUiContrast({ bgColor, bgImage }) {
 
   const isLight = luminance > 0.45;
   applyTheme(isLight ? LIGHT_THEME : DARK_THEME, isLight);
+
+  applyShortcutColors({
+    shortcutAutoColors,
+    shortcutBorderColor,
+    shortcutFontColor,
+  });
 }

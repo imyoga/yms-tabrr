@@ -185,10 +185,24 @@
   background: var(--surface-muted);
 }
 
-.icon-picker-option img {
+.icon-picker-preview img,
+.icon-picker-preview-icon {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.icon-picker-preview-icon.slot-icon--brand {
+  background-color: var(--shortcut-icon-color, var(--shortcut-font-color));
+}
+
+.icon-picker-option-icon {
   width: 24px;
   height: 24px;
-  object-fit: contain;
+}
+
+.icon-picker-option-icon.slot-icon--brand {
+  background-color: var(--shortcut-icon-color, var(--shortcut-font-color));
 }
 
 .modal-actions {

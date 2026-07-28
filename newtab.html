@@ -169,9 +169,25 @@
             </div>
 
             <div class="settings-group">
+              <h4 class="settings-group-title">Colors</h4>
+              <div class="settings-fields">
+                <div class="toggle-field">
+                  <div class="toggle-field-label">
+                    <span class="toggle-field-title">Auto border, label & icon colors</span>
+                    <span class="toggle-field-desc">Match shortcut border, text, and brand icons to background luminance. Turn off to pick custom colors.</span>
+                  </div>
+                  <label class="toggle-switch">
+                    <input id="shortcut-auto-colors-input" type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div id="shortcut-color-fields" class="settings-group">
               <h4 class="settings-group-title">Box</h4>
               <div class="settings-fields">
-                <label class="field">
+                <label class="field shortcut-manual-color-field">
                   <span class="field-label">Border color</span>
                   <div class="color-picker-row">
                     <input id="shortcut-border-color-input" type="color" value="#d4dbe5">
@@ -212,7 +228,7 @@
                     <span id="shortcut-font-size-value" class="range-value">11px</span>
                   </div>
                 </label>
-                <label class="field">
+                <label class="field shortcut-manual-color-field">
                   <span class="field-label">Font color</span>
                   <div class="color-picker-row">
                     <input id="shortcut-font-color-input" type="color" value="#1a1f2e">

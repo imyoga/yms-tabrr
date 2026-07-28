@@ -11,7 +11,7 @@ import {
   isValidHexColor,
   readImageAsDataUrl,
 } from './utils.js';
-import { updateUiContrast } from './contrast.js';
+import { updateUiContrast, applyShortcutColors } from './contrast.js';
 
 const els = {
   hoverToggleBtn: () => document.getElementById('hover-toggle-btn'),
@@ -37,6 +37,7 @@ const els = {
   shortcutFontSizeValue: () => document.getElementById('shortcut-font-size-value'),
   shortcutFontColorInput: () => document.getElementById('shortcut-font-color-input'),
   shortcutFontColorHex: () => document.getElementById('shortcut-font-color-hex'),
+  shortcutAutoColorsInput: () => document.getElementById('shortcut-auto-colors-input'),
   emptySlotHoverInput: () => document.getElementById('empty-slot-hover-input'),
   clickBehaviorRadios: () => document.querySelectorAll('input[name="click-behavior"]'),
   settingsNavBtns: () => document.querySelectorAll('.settings-nav-btn'),
@@ -60,6 +61,37 @@ function updateBgImagePreview() {
   }
 }
 
+function getResolvedShortcutStyleVars() {
+  const styles = getComputedStyle(document.documentElement);
+  return {
+    borderColor: styles.getPropertyValue('--shortcut-border-color').trim(),
+    fontColor: styles.getPropertyValue('--shortcut-font-color').trim(),
+  };
+}
+
+function updateShortcutColorControlsState() {
+  const autoColors = getSettings().shortcutAutoColors;
+  const autoInput = els.shortcutAutoColorsInput();
+
+  if (autoInput) {
+    autoInput.checked = autoColors;
+  }
+
+  document.querySelectorAll('.shortcut-manual-color-field').forEach((field) => {
+    field.classList.toggle('is-disabled', autoColors);
+  });
+
+  const borderInput = els.shortcutBorderColorInput();
+  const borderHex = els.shortcutBorderColorHex();
+  const fontInput = els.shortcutFontColorInput();
+  const fontHex = els.shortcutFontColorHex();
+
+  borderInput.disabled = autoColors;
+  borderHex.disabled = autoColors;
+  fontInput.disabled = autoColors;
+  fontHex.disabled = autoColors;
+}
+
 function updateShortcutPreview() {
   const previewBox = document.querySelector('.shortcut-preview-box');
   if (!previewBox) {
@@ -67,14 +99,16 @@ function updateShortcutPreview() {
   }
 
   const settings = getSettings();
-  previewBox.style.borderColor = settings.shortcutBorderColor;
+  const { borderColor, fontColor } = getResolvedShortcutStyleVars();
+
+  previewBox.style.borderColor = borderColor;
   previewBox.style.borderRadius = `${settings.shortcutBorderRadius}px`;
   previewBox.style.padding = `${settings.shortcutPadding}px`;
 
   const label = previewBox.querySelector('.shortcut-preview-label');
   if (label) {
     label.style.fontSize = `${settings.shortcutFontSize}px`;
-    label.style.color = settings.shortcutFontColor;
+    label.style.color = fontColor;
   }
 }
 
@@ -99,7 +133,6 @@ export async function applySettingsToDOM() {
 
   document.documentElement.style.setProperty('--grid-cols', String(settings.gridColumns));
   document.documentElement.style.setProperty('--grid-rows', String(settings.gridRows));
-  document.documentElement.style.setProperty('--shortcut-border-color', settings.shortcutBorderColor);
   document.documentElement.style.setProperty(
     '--shortcut-border-radius',
     `${settings.shortcutBorderRadius}px`
@@ -107,7 +140,6 @@ export async function applySettingsToDOM() {
   document.documentElement.style.setProperty('--shortcut-padding', `${settings.shortcutPadding}px`);
   document.documentElement.style.setProperty('--grid-gap', `${settings.shortcutGap}px`);
   document.documentElement.style.setProperty('--shortcut-font-size', `${settings.shortcutFontSize}px`);
-  document.documentElement.style.setProperty('--shortcut-font-color', settings.shortcutFontColor);
 
   els.bgColorInput().value = settings.bgColor;
   els.bgColorHex().value = settings.bgColor;
@@ -153,12 +185,17 @@ export async function applySettingsToDOM() {
     : 'Add on hover: off';
 
   updateBgImagePreview();
-  updateShortcutPreview();
+  updateShortcutColorControlsState();
 
   await updateUiContrast({
     bgColor: settings.bgColor,
     bgImage: settings.bgImage,
+    shortcutAutoColors: settings.shortcutAutoColors,
+    shortcutBorderColor: settings.shortcutBorderColor,
+    shortcutFontColor: settings.shortcutFontColor,
   });
+
+  updateShortcutPreview();
 }
 
 export function showSettingsSection(sectionName) {
@@ -189,7 +226,6 @@ function applyCssVarsOnly() {
   const settings = getSettings();
   document.documentElement.style.setProperty('--grid-cols', String(settings.gridColumns));
   document.documentElement.style.setProperty('--grid-rows', String(settings.gridRows));
-  document.documentElement.style.setProperty('--shortcut-border-color', settings.shortcutBorderColor);
   document.documentElement.style.setProperty(
     '--shortcut-border-radius',
     `${settings.shortcutBorderRadius}px`
@@ -197,7 +233,11 @@ function applyCssVarsOnly() {
   document.documentElement.style.setProperty('--shortcut-padding', `${settings.shortcutPadding}px`);
   document.documentElement.style.setProperty('--grid-gap', `${settings.shortcutGap}px`);
   document.documentElement.style.setProperty('--shortcut-font-size', `${settings.shortcutFontSize}px`);
-  document.documentElement.style.setProperty('--shortcut-font-color', settings.shortcutFontColor);
+  applyShortcutColors({
+    shortcutAutoColors: settings.shortcutAutoColors,
+    shortcutBorderColor: settings.shortcutBorderColor,
+    shortcutFontColor: settings.shortcutFontColor,
+  });
   updateShortcutPreview();
 }
 
@@ -290,6 +330,7 @@ async function updateShortcutBorderColor(color) {
   }
 
   const settings = getSettings();
+  settings.shortcutAutoColors = false;
   settings.shortcutBorderColor = color;
   setSettings(settings);
   await saveSettings();
@@ -302,7 +343,16 @@ async function updateShortcutFontColor(color) {
   }
 
   const settings = getSettings();
+  settings.shortcutAutoColors = false;
   settings.shortcutFontColor = color;
+  setSettings(settings);
+  await saveSettings();
+  applySettingsToDOM();
+}
+
+async function updateShortcutAutoColors(enabled) {
+  const settings = getSettings();
+  settings.shortcutAutoColors = enabled;
   setSettings(settings);
   await saveSettings();
   applySettingsToDOM();
@@ -392,6 +442,13 @@ export function bindSettingsUI({ onOpenSettings, onCloseSettings }) {
   if (hoverInput) {
     hoverInput.addEventListener('change', () => {
       updateEmptySlotHover(hoverInput.checked);
+    });
+  }
+
+  const shortcutAutoColorsInput = els.shortcutAutoColorsInput();
+  if (shortcutAutoColorsInput) {
+    shortcutAutoColorsInput.addEventListener('change', () => {
+      updateShortcutAutoColors(shortcutAutoColorsInput.checked);
     });
   }
 

@@ -103,22 +103,36 @@ export function getShortcutIconUrl(shortcut) {
   return getBrandIconUrl(slug);
 }
 
-export function createShortcutIconElement(shortcut) {
-  const iconUrl = getShortcutIconUrl(shortcut);
+export function createBrandIconElement(iconUrl, className = 'slot-icon') {
+  const icon = document.createElement('span');
+  icon.className = `${className} slot-icon--brand`;
+  icon.style.setProperty('--icon-mask', `url("${iconUrl}")`);
+  icon.setAttribute('aria-hidden', 'true');
+  return icon;
+}
 
-  if (!iconUrl) {
+export function createShortcutIconElement(shortcut) {
+  if (shortcut.iconUrl) {
+    const icon = document.createElement('img');
+    icon.className = 'slot-icon slot-icon--custom';
+    icon.src = shortcut.iconUrl;
+    icon.alt = '';
+
+    icon.addEventListener('error', () => {
+      icon.replaceWith(createFallbackIcon(shortcut.title));
+    });
+
+    return icon;
+  }
+
+  const slug = shortcut.iconSlug || resolveSlug(shortcut);
+  const brandUrl = getBrandIconUrl(slug);
+
+  if (!brandUrl) {
     return createFallbackIcon(shortcut.title);
   }
 
-  const icon = document.createElement('img');
-  icon.className = 'slot-icon';
-  icon.src = iconUrl;
-  icon.alt = '';
-
-  icon.addEventListener('error', () => {
-    icon.replaceWith(createFallbackIcon(shortcut.title));
-  });
-
+  const icon = createBrandIconElement(brandUrl);
   return icon;
 }
 

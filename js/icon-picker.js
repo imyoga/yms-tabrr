@@ -1,4 +1,4 @@
-import { searchIcons, getBrandIconUrl } from './icons.js';
+import { searchIcons, getBrandIconUrl, createBrandIconElement } from './icons.js';
 
 let pickerState = {
   selectedSlug: '',
@@ -30,10 +30,7 @@ function updatePreview() {
     img.alt = '';
     preview.appendChild(img);
   } else if (pickerState.selectedSlug) {
-    const img = document.createElement('img');
-    img.src = getBrandIconUrl(pickerState.selectedSlug);
-    img.alt = '';
-    preview.appendChild(img);
+    preview.appendChild(createBrandIconElement(getBrandIconUrl(pickerState.selectedSlug), 'icon-picker-preview-icon'));
   } else {
     const placeholder = document.createElement('span');
     placeholder.className = 'icon-picker-placeholder';
@@ -92,10 +89,8 @@ function renderResults(query) {
       btn.classList.add('is-selected');
     }
 
-    const img = document.createElement('img');
-    img.src = getBrandIconUrl(slug);
-    img.alt = '';
-    btn.appendChild(img);
+    const icon = createBrandIconElement(getBrandIconUrl(slug), 'icon-picker-option-icon');
+    btn.appendChild(icon);
 
     btn.addEventListener('click', () => {
       pickerState.selectedSlug = slug;

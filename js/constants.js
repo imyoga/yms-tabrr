@@ -13,5 +13,6 @@ export const DEFAULT_SETTINGS = {
   shortcutGap: 0,
   shortcutFontSize: 11,
   shortcutFontColor: '#1a1f2e',
+  shortcutAutoColors: true,
   emptySlotHover: true,
 };

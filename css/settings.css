@@ -158,6 +158,19 @@
   background: var(--surface-muted);
 }
 
+.shortcut-manual-color-field.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.shortcut-manual-color-field.is-disabled .field-label::after {
+  content: ' (auto)';
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--text-muted);
+}
+
 .shortcut-preview-box {
   width: 88px;
   height: 72px;

@@ -45,6 +45,7 @@ export function normalizeSettings(data) {
   }
 
   merged.emptySlotHover = merged.emptySlotHover !== false;
+  merged.shortcutAutoColors = merged.shortcutAutoColors !== false;
 
   return merged;
 }
