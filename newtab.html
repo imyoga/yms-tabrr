@@ -11,8 +11,11 @@
     <div id="grid" class="grid" aria-label="Shortcut grid"></div>
   </main>
 
+  <button id="settings-btn" class="settings-btn" type="button" aria-label="Settings">
+  </button>
+
   <div id="modal" class="modal" hidden>
-    <div class="modal-backdrop" data-action="cancel"></div>
+    <div class="modal-backdrop" data-action="cancel-add"></div>
     <div class="modal-panel" role="dialog" aria-labelledby="modal-title" aria-modal="true">
       <h2 id="modal-title" class="modal-title">Add shortcut</h2>
       <form id="add-form" class="modal-form">
@@ -25,10 +28,107 @@
           <input id="url-input" type="text" name="url" placeholder="e.g. github.com" required autocomplete="off">
         </label>
         <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" data-action="cancel">Cancel</button>
+          <button type="button" class="btn btn-secondary" data-action="cancel-add">Cancel</button>
           <button type="submit" class="btn btn-primary">Save</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-action="close-settings"></div>
+    <div class="settings-panel" role="dialog" aria-labelledby="settings-title" aria-modal="true">
+      <h2 id="settings-title" class="settings-panel-title">Settings</h2>
+      <div class="settings-layout">
+        <nav class="settings-nav" aria-label="Settings sections">
+          <button type="button" class="settings-nav-btn is-active" data-section="background">Background</button>
+          <button type="button" class="settings-nav-btn" data-section="grid">Grid</button>
+          <button type="button" class="settings-nav-btn" data-section="shortcuts">Shortcuts</button>
+          <button type="button" class="settings-nav-btn" data-section="click-behavior">Click behavior</button>
+        </nav>
+        <div class="settings-content">
+          <section id="section-background" class="settings-section is-active">
+            <h3 class="settings-section-title">Background</h3>
+            <p class="settings-section-desc">Set a background color and optional image for the viewport.</p>
+            <label class="field">
+              <span class="field-label">Background color</span>
+              <div class="color-picker-row">
+                <input id="bg-color-input" type="color" value="#e8eef4">
+                <input id="bg-color-hex" type="text" class="color-hex-input" value="#e8eef4" maxlength="7" spellcheck="false">
+              </div>
+            </label>
+            <label class="field">
+              <span class="field-label">Background image</span>
+              <input id="bg-image-input" type="file" accept="image/*">
+            </label>
+            <div id="bg-image-preview" class="bg-image-preview" hidden>
+              <img id="bg-image-preview-img" alt="Background preview">
+            </div>
+            <button id="bg-image-remove" type="button" class="btn btn-secondary btn-small" hidden>Remove image</button>
+          </section>
+          <section id="section-grid" class="settings-section" hidden>
+            <h3 class="settings-section-title">Grid size</h3>
+            <p class="settings-section-desc">Adjust columns and rows. Cells scale to fill the viewport.</p>
+            <label class="field">
+              <span class="field-label">Columns (3–16)</span>
+              <input id="grid-cols-input" type="range" min="3" max="16" value="12">
+              <span id="grid-cols-value" class="range-value">12</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Rows (2–12)</span>
+              <input id="grid-rows-input" type="range" min="2" max="12" value="6">
+              <span id="grid-rows-value" class="range-value">6</span>
+            </label>
+          </section>
+          <section id="section-shortcuts" class="settings-section" hidden>
+            <h3 class="settings-section-title">Shortcut style</h3>
+            <p class="settings-section-desc">Customize how added shortcuts look in the grid.</p>
+            <label class="field">
+              <span class="field-label">Border color</span>
+              <div class="color-picker-row">
+                <input id="shortcut-border-color-input" type="color" value="#d4dbe5">
+                <input id="shortcut-border-color-hex" type="text" class="color-hex-input" value="#d4dbe5" maxlength="7" spellcheck="false">
+              </div>
+            </label>
+            <label class="field">
+              <span class="field-label">Border radius (0–24px)</span>
+              <input id="shortcut-radius-input" type="range" min="0" max="24" value="8">
+              <span id="shortcut-radius-value" class="range-value">8px</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Padding inside box (0–24px)</span>
+              <input id="shortcut-padding-input" type="range" min="0" max="24" value="8">
+              <span id="shortcut-padding-value" class="range-value">8px</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Font size (8–20px)</span>
+              <input id="shortcut-font-size-input" type="range" min="8" max="20" value="11">
+              <span id="shortcut-font-size-value" class="range-value">11px</span>
+            </label>
+            <label class="field">
+              <span class="field-label">Font color</span>
+              <div class="color-picker-row">
+                <input id="shortcut-font-color-input" type="color" value="#1a1f2e">
+                <input id="shortcut-font-color-hex" type="text" class="color-hex-input" value="#1a1f2e" maxlength="7" spellcheck="false">
+              </div>
+            </label>
+          </section>
+          <section id="section-click-behavior" class="settings-section" hidden>
+            <h3 class="settings-section-title">Click behavior</h3>
+            <p class="settings-section-desc">Choose how shortcuts open when activated.</p>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="click-behavior" value="single" checked>
+                <span>Single click to open</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="click-behavior" value="double">
+                <span>Double click to open</span>
+              </label>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   </div>
 
