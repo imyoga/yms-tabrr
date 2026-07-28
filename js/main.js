@@ -1,14 +1,19 @@
 import { loadSettings, loadShortcuts, getShortcuts, saveShortcuts } from './storage.js';
-import { renderGrid, setOpenAddModalCallback } from './grid.js';
+import { renderGrid, setOpenAddModalCallback, setOpenEditModalCallback } from './grid.js';
 import { applySettingsToDOM, bindSettingsUI } from './settings-ui.js';
 import { openModal, closeModal, isModalOpen } from './modals.js';
 import { normalizeUrl, isValidUrl } from './utils.js';
+import { loadIconIndex, autoResolveIconFields, resolveSlug } from './icons.js';
+import { initIconPicker, setIconPickerState, getIconPickerState } from './icon-picker.js';
 
 let activeSlotIndex = null;
+let modalMode = 'add';
+let pendingIconFields = { iconSlug: '', iconUrl: '', iconSource: 'auto' };
 
-const addModalEl = document.getElementById('modal');
-const addPanelEl = addModalEl.querySelector('.modal-panel');
-const addFormEl = document.getElementById('add-form');
+const shortcutModalEl = document.getElementById('shortcut-modal');
+const shortcutPanelEl = shortcutModalEl.querySelector('.modal-panel');
+const shortcutFormEl = document.getElementById('shortcut-form');
+const modalTitleEl = document.getElementById('shortcut-modal-title');
 const titleInputEl = document.getElementById('title-input');
 const urlInputEl = document.getElementById('url-input');
 const urlErrorEl = document.getElementById('url-error');
@@ -29,18 +34,45 @@ function showUrlError(message) {
 }
 
 function openAddModal(slotIndex) {
+  modalMode = 'add';
   activeSlotIndex = slotIndex;
+  modalTitleEl.textContent = 'Add shortcut';
   titleInputEl.value = '';
   urlInputEl.value = '';
+  pendingIconFields = { iconSlug: '', iconUrl: '', iconSource: 'auto' };
+  setIconPickerState(pendingIconFields);
   clearUrlError();
-  openModal(addModalEl, addPanelEl, titleInputEl);
+  openModal(shortcutModalEl, shortcutPanelEl, titleInputEl);
 }
 
-function closeAddModal() {
+function openEditModal(slotIndex) {
+  const shortcut = getShortcuts()[slotIndex];
+  if (!shortcut) {
+    return;
+  }
+
+  modalMode = 'edit';
+  activeSlotIndex = slotIndex;
+  modalTitleEl.textContent = 'Edit shortcut';
+  titleInputEl.value = shortcut.title;
+  urlInputEl.value = shortcut.url;
+  pendingIconFields = {
+    iconSlug: shortcut.iconSlug || '',
+    iconUrl: shortcut.iconUrl || '',
+    iconSource: shortcut.iconSource || 'auto',
+  };
+  setIconPickerState(pendingIconFields);
+  clearUrlError();
+  openModal(shortcutModalEl, shortcutPanelEl, titleInputEl);
+}
+
+function closeShortcutModal() {
   activeSlotIndex = null;
   clearUrlError();
-  closeModal(addModalEl, () => {
-    addFormEl.reset();
+  closeModal(shortcutModalEl, () => {
+    shortcutFormEl.reset();
+    pendingIconFields = { iconSlug: '', iconUrl: '', iconSource: 'auto' };
+    setIconPickerState(pendingIconFields);
   });
 }
 
@@ -52,7 +84,27 @@ function closeSettingsModal() {
   closeModal(settingsModalEl);
 }
 
-async function handleAddShortcut(event) {
+function buildShortcutFromForm() {
+  const title = titleInputEl.value.trim();
+  const url = normalizeUrl(urlInputEl.value.trim());
+  const iconFields = getIconPickerState();
+
+  const base = {
+    title,
+    url,
+    iconSlug: iconFields.iconSlug,
+    iconUrl: iconFields.iconUrl,
+    iconSource: iconFields.iconSource,
+  };
+
+  if (iconFields.iconSource === 'auto' && !iconFields.iconUrl) {
+    return autoResolveIconFields(base);
+  }
+
+  return base;
+}
+
+async function handleShortcutSubmit(event) {
   event.preventDefault();
   clearUrlError();
 
@@ -80,25 +132,25 @@ async function handleAddShortcut(event) {
     return;
   }
 
-  const url = normalizeUrl(rawUrl);
   const shortcuts = getShortcuts();
+  const existing = shortcuts[activeSlotIndex];
+  const shortcutData = buildShortcutFromForm();
 
   shortcuts[activeSlotIndex] = {
-    id: crypto.randomUUID(),
-    title,
-    url,
+    id: existing?.id || crypto.randomUUID(),
+    ...shortcutData,
   };
 
   await saveShortcuts();
-  closeAddModal();
+  closeShortcutModal();
   renderGrid();
 }
 
 function bindGlobalEvents() {
-  addModalEl.addEventListener('click', (event) => {
+  shortcutModalEl.addEventListener('click', (event) => {
     const target = event.target;
-    if (target instanceof Element && target.dataset.action === 'cancel-add') {
-      closeAddModal();
+    if (target instanceof Element && target.dataset.action === 'cancel-shortcut') {
+      closeShortcutModal();
     }
   });
 
@@ -107,14 +159,14 @@ function bindGlobalEvents() {
       return;
     }
 
-    if (isModalOpen(addModalEl)) {
-      closeAddModal();
+    if (isModalOpen(shortcutModalEl)) {
+      closeShortcutModal();
     } else if (isModalOpen(settingsModalEl)) {
       closeSettingsModal();
     }
   });
 
-  addFormEl.addEventListener('submit', handleAddShortcut);
+  shortcutFormEl.addEventListener('submit', handleShortcutSubmit);
 
   urlInputEl.addEventListener('input', () => {
     if (!urlInputEl.classList.contains('is-invalid')) {
@@ -122,13 +174,63 @@ function bindGlobalEvents() {
     }
     clearUrlError();
   });
+
+  titleInputEl.addEventListener('input', () => {
+    if (modalMode !== 'add' || getIconPickerState().iconSource !== 'auto') {
+      return;
+    }
+
+    const draft = {
+      title: titleInputEl.value.trim(),
+      url: normalizeUrl(urlInputEl.value.trim()),
+      iconSource: 'auto',
+    };
+
+    if (!draft.title && !draft.url) {
+      return;
+    }
+
+    const slug = resolveSlug(draft);
+    if (slug) {
+      setIconPickerState({ iconSlug: slug, iconUrl: '', iconSource: 'auto' });
+    }
+  });
+
+  urlInputEl.addEventListener('change', () => {
+    if (modalMode !== 'add' || getIconPickerState().iconSource !== 'auto') {
+      return;
+    }
+
+    const draft = {
+      title: titleInputEl.value.trim(),
+      url: normalizeUrl(urlInputEl.value.trim()),
+      iconSource: 'auto',
+    };
+
+    if (!draft.url) {
+      return;
+    }
+
+    const slug = resolveSlug(draft);
+    if (slug) {
+      setIconPickerState({ iconSlug: slug, iconUrl: '', iconSource: 'auto' });
+    }
+  });
 }
 
 async function init() {
+  await loadIconIndex();
   await loadSettings();
   await loadShortcuts();
 
+  initIconPicker({
+    onChange: (fields) => {
+      pendingIconFields = fields;
+    },
+  });
+
   setOpenAddModalCallback(openAddModal);
+  setOpenEditModalCallback(openEditModal);
   await applySettingsToDOM();
   renderGrid();
 

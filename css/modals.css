@@ -74,6 +74,123 @@
   gap: var(--space-6);
 }
 
+.modal-panel--wide {
+  max-width: 480px;
+}
+
+.icon-picker {
+  display: flex;
+  gap: var(--space-5);
+  align-items: flex-start;
+}
+
+.icon-picker-preview {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.icon-picker-preview img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.icon-picker-placeholder {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.icon-picker-controls {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.icon-picker-source {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.icon-picker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.icon-picker-search {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.icon-picker-search:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.icon-picker-results {
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.icon-picker-empty {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.icon-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: var(--space-2);
+}
+
+.icon-picker-option {
+  width: 36px;
+  height: 36px;
+  padding: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--duration-fast) var(--ease), background-color var(--duration-fast) var(--ease);
+}
+
+.icon-picker-option:hover {
+  border-color: var(--text-muted);
+  background: var(--surface-muted);
+}
+
+.icon-picker-option.is-selected {
+  border-color: var(--primary);
+  background: var(--surface-muted);
+}
+
+.icon-picker-option img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
 .modal-actions {
   display: flex;
   justify-content: flex-end;

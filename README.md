@@ -6,8 +6,9 @@ A minimal Chrome extension that replaces the new tab page with a full-viewport s
 
 - **Full-viewport grid** — shortcut slots cover the entire new tab page (default 12×6)
 - Hover any empty cell to reveal **+** and add a shortcut (name + URL); toggle with the button above settings (bottom-right)
-- Filled slots show the site favicon (with letter fallback) and label
-- Hover a filled slot to remove it with **×**
+- Filled slots show **bundled brand icons** from [Simple Icons](https://simpleicons.org/) (offline, no network), with letter fallback
+- Auto-match icons from URL domain or shortcut name; search 3,000+ brands or upload a custom image
+- Hover a filled slot to **edit** (pencil) or **remove** (×)
 - **Settings** (bottom-right button):
   - **Appearance** — background color and optional background image
   - **Layout** — columns (3–16) and rows (2–12); cells scale to fill the screen
@@ -27,10 +28,21 @@ A minimal Chrome extension that replaces the new tab page with a full-viewport s
 
 1. Hover any empty grid cell until **+** appears
 2. Click to open the add dialog
-3. Enter a name and URL (e.g. `GitHub` and `github.com`)
-4. Click **Save**
-5. Click (or double-click, per settings) the shortcut to open it in a new tab
-6. Use the **settings** button (bottom-right) to customize appearance, layout, shortcut style, and behavior
+3. Enter a name and URL (e.g. `GitHub` and `github.com`) — icon auto-matches when possible
+4. Optionally search brand icons or upload a custom image
+5. Click **Save**
+6. Click (or double-click, per settings) the shortcut to open it in a new tab
+7. Hover a shortcut and click the pencil to edit name, URL, or icon
+8. Use the **settings** button (bottom-right) to customize appearance, layout, shortcut style, and behavior
+
+## Brand icons
+
+Icons are bundled locally under `assets/icons/brands/`. See [ICONS.md](ICONS.md) for how to browse slugs and rebuild the icon pack.
+
+```bash
+npm install
+npm run build:icons
+```
 
 ## Grid resize behavior
 
@@ -42,27 +54,21 @@ Shortcuts are stored by slot index. If you shrink the grid, shortcuts in hidden 
 yms-tabrr/
   manifest.json
   newtab.html
+  assets/icons/       # bundled brand SVGs + icon-index.json
+  scripts/
+    build-icons.js    # copies simple-icons into assets/
   css/
     main.css          # entry stylesheet
-    tokens.css        # design tokens
-    base.css
-    grid.css
-    fab.css
-    controls.css
-    modals.css
-    settings.css
+    ...
   js/
     main.js           # entry script
-    constants.js
-    utils.js
-    storage.js
-    grid.js
-    modals.js
-    settings-ui.js
+    icons.js          # offline icon resolution
+    icon-picker.js    # icon search / upload UI
+    ...
 ```
 
 ## Notes
 
 - Only one extension can override the new tab page at a time
 - New tab override does not apply in Incognito unless the extension is allowed there
-- Favicons are loaded from Google's favicon service based on each shortcut URL
+- Unknown sites fall back to a letter initial; use the icon picker or upload a custom image

@@ -29,11 +29,11 @@
     ></button>
   </div>
 
-  <div id="modal" class="modal" hidden>
-    <div class="modal-backdrop" data-action="cancel-add"></div>
-    <div class="modal-panel" role="dialog" aria-labelledby="modal-title" aria-modal="true">
-      <h2 id="modal-title" class="modal-title">Add shortcut</h2>
-      <form id="add-form" class="modal-form">
+  <div id="shortcut-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-action="cancel-shortcut"></div>
+    <div class="modal-panel modal-panel--wide" role="dialog" aria-labelledby="shortcut-modal-title" aria-modal="true">
+      <h2 id="shortcut-modal-title" class="modal-title">Add shortcut</h2>
+      <form id="shortcut-form" class="modal-form">
         <label class="field">
           <span class="field-label">Name</span>
           <input id="title-input" type="text" name="title" placeholder="e.g. GitHub" required autocomplete="off">
@@ -43,8 +43,32 @@
           <input id="url-input" type="text" name="url" placeholder="e.g. github.com" required autocomplete="off">
           <p id="url-error" class="field-error" hidden>Enter a valid URL.</p>
         </label>
+
+        <div class="field">
+          <span class="field-label">Icon</span>
+          <div class="icon-picker">
+            <div id="icon-picker-preview" class="icon-picker-preview" aria-hidden="true"></div>
+            <div class="icon-picker-controls">
+              <p id="icon-picker-source" class="icon-picker-source">Auto (from name / URL)</p>
+              <div class="icon-picker-actions">
+                <label for="icon-picker-file" class="btn btn-secondary btn-small">Upload image</label>
+                <input id="icon-picker-file" type="file" accept="image/*" hidden>
+                <button id="icon-picker-reset" type="button" class="btn btn-secondary btn-small">Reset to auto</button>
+              </div>
+              <input
+                id="icon-picker-search"
+                type="search"
+                class="icon-picker-search"
+                placeholder="Search brand icons (e.g. github, youtube)"
+                autocomplete="off"
+              >
+              <div id="icon-picker-results" class="icon-picker-results"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" data-action="cancel-add">Cancel</button>
+          <button type="button" class="btn btn-secondary" data-action="cancel-shortcut">Cancel</button>
           <button type="submit" class="btn btn-primary">Save</button>
         </div>
       </form>

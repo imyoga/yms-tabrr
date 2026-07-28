@@ -12,5 +12,14 @@
   "permissions": [
     "storage",
     "tabs"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/icons/icon-index.json",
+        "assets/icons/brands/*.svg"
+      ],
+      "matches": ["<all_urls>"]
+    }
   ]
 }

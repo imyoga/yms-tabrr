@@ -19,11 +19,6 @@ export function getHostname(url) {
   }
 }
 
-export function getFaviconUrl(url) {
-  const hostname = getHostname(url);
-  return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=64`;
-}
-
 export function getInitial(title) {
   const trimmed = title.trim();
   return trimmed ? trimmed.charAt(0).toUpperCase() : '?';

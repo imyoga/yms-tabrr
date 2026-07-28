@@ -1,31 +1,19 @@
 import { getSettings, getShortcuts, saveShortcuts, getGridSize } from './storage.js';
-import { getFaviconUrl, getInitial } from './utils.js';
+import { createShortcutIconElement } from './icons.js';
 
 let openAddModalCallback = null;
+let openEditModalCallback = null;
 
 export function setOpenAddModalCallback(callback) {
   openAddModalCallback = callback;
 }
 
-function openShortcut(url) {
-  chrome.tabs.create({ url });
+export function setOpenEditModalCallback(callback) {
+  openEditModalCallback = callback;
 }
 
-function createIconElement(shortcut) {
-  const icon = document.createElement('img');
-  icon.className = 'slot-icon';
-  icon.src = getFaviconUrl(shortcut.url);
-  icon.alt = '';
-
-  icon.addEventListener('error', () => {
-    const fallback = document.createElement('span');
-    fallback.className = 'slot-icon-fallback';
-    fallback.textContent = getInitial(shortcut.title);
-    fallback.setAttribute('aria-hidden', 'true');
-    icon.replaceWith(fallback);
-  });
-
-  return icon;
+function openShortcut(url) {
+  chrome.tabs.create({ url });
 }
 
 function bindFilledSlot(slot, shortcut, index) {
@@ -36,6 +24,19 @@ function bindFilledSlot(slot, shortcut, index) {
   } else {
     slot.addEventListener('click', openHandler);
   }
+
+  const editBtn = document.createElement('button');
+  editBtn.type = 'button';
+  editBtn.className = 'slot-edit';
+  editBtn.setAttribute('aria-label', `Edit ${shortcut.title}`);
+  editBtn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>`;
+
+  editBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (openEditModalCallback) {
+      openEditModalCallback(index);
+    }
+  });
 
   const removeBtn = document.createElement('button');
   removeBtn.type = 'button';
@@ -51,6 +52,7 @@ function bindFilledSlot(slot, shortcut, index) {
     renderGrid();
   });
 
+  slot.appendChild(editBtn);
   slot.appendChild(removeBtn);
 }
 
@@ -85,7 +87,7 @@ function createFilledSlot(shortcut, index) {
   const box = document.createElement('div');
   box.className = 'slot-box';
 
-  const icon = createIconElement(shortcut);
+  const icon = createShortcutIconElement(shortcut);
 
   const label = document.createElement('span');
   label.className = 'slot-label';

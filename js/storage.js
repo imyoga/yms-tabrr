@@ -62,6 +62,12 @@ function normalizeShortcuts(data) {
       id: item.id || crypto.randomUUID(),
       title: item.title,
       url: normalizeUrl(item.url),
+      iconSlug: typeof item.iconSlug === 'string' ? item.iconSlug : '',
+      iconUrl: typeof item.iconUrl === 'string' ? item.iconUrl : '',
+      iconSource:
+        item.iconSource === 'custom' || item.iconSource === 'slug' || item.iconSource === 'auto'
+          ? item.iconSource
+          : 'auto',
     };
   });
 }

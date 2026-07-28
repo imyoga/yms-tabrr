@@ -1,0 +1,12 @@
+{
+  "name": "yms-tabrr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:icons": "node scripts/build-icons.js"
+  },
+  "devDependencies": {
+    "simple-icons": "^14.12.3"
+  }
+}
