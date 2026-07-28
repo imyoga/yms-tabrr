@@ -68,6 +68,11 @@ body.empty-hover-off .slot--empty:focus-visible .slot-plus {
   opacity: 0;
 }
 
+body.empty-hover-off .slot-edit,
+body.empty-hover-off .slot-remove {
+  display: none;
+}
+
 .slot--filled {
   cursor: pointer;
   padding: 2px;
