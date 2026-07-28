@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "yms-tabrr",
+  "version": "1.0.0",
+  "description": "A minimal new tab page with a shortcut grid.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ]
+}

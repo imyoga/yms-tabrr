@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <main class="page">
+    <div id="grid" class="grid" aria-label="Shortcut grid"></div>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-action="cancel"></div>
+    <div class="modal-panel" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+      <h2 id="modal-title" class="modal-title">Add shortcut</h2>
+      <form id="add-form" class="modal-form">
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input id="title-input" type="text" name="title" placeholder="e.g. GitHub" required autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">URL</span>
+          <input id="url-input" type="text" name="url" placeholder="e.g. github.com" required autocomplete="off">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-action="cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
