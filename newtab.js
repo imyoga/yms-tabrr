@@ -12,6 +12,7 @@ const DEFAULT_SETTINGS = {
   shortcutPadding: 8,
   shortcutFontSize: 11,
   shortcutFontColor: '#1a1f2e',
+  emptySlotHover: true,
 };
 
 const gridEl = document.getElementById('grid');
@@ -21,6 +22,7 @@ const titleInputEl = document.getElementById('title-input');
 const urlInputEl = document.getElementById('url-input');
 
 const settingsBtnEl = document.getElementById('settings-btn');
+const hoverToggleBtnEl = document.getElementById('hover-toggle-btn');
 const settingsModalEl = document.getElementById('settings-modal');
 const bgColorInputEl = document.getElementById('bg-color-input');
 const bgColorHexEl = document.getElementById('bg-color-hex');
@@ -113,6 +115,8 @@ function normalizeSettings(data) {
   if (merged.clickBehavior !== 'single' && merged.clickBehavior !== 'double') {
     merged.clickBehavior = DEFAULT_SETTINGS.clickBehavior;
   }
+
+  merged.emptySlotHover = merged.emptySlotHover !== false;
 
   return merged;
 }
@@ -216,6 +220,16 @@ function applySettingsToDOM() {
     radio.checked = radio.value === settings.clickBehavior;
   });
 
+  document.body.classList.toggle('empty-hover-off', !settings.emptySlotHover);
+  hoverToggleBtnEl.classList.toggle('is-active', settings.emptySlotHover);
+  hoverToggleBtnEl.setAttribute('aria-pressed', String(settings.emptySlotHover));
+  hoverToggleBtnEl.setAttribute(
+    'aria-label',
+    settings.emptySlotHover
+      ? 'Turn off add shortcut on hover'
+      : 'Turn on add shortcut on hover'
+  );
+
   updateBgImagePreview();
 }
 
@@ -257,7 +271,11 @@ function createEmptySlot(index) {
   plus.textContent = '+';
   slot.appendChild(plus);
 
-  slot.addEventListener('click', () => openAddModal(index));
+  slot.addEventListener('click', () => {
+    if (settings.emptySlotHover) {
+      openAddModal(index);
+    }
+  });
 
   return slot;
 }
@@ -450,6 +468,12 @@ async function updateClickBehavior(value) {
   renderGrid();
 }
 
+async function toggleEmptySlotHover() {
+  settings.emptySlotHover = !settings.emptySlotHover;
+  await saveSettings();
+  applySettingsToDOM();
+}
+
 function readImageAsDataUrl(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -475,6 +499,7 @@ function bindColorInput(colorInput, hexInput, onUpdate) {
 
 function bindSettingsUI() {
   settingsBtnEl.addEventListener('click', openSettingsModal);
+  hoverToggleBtnEl.addEventListener('click', toggleEmptySlotHover);
 
   settingsNavBtns.forEach((btn) => {
     btn.addEventListener('click', () => {

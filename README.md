@@ -5,7 +5,7 @@ A minimal Chrome extension that replaces the new tab page with a full-viewport s
 ## Features
 
 - **Full-viewport grid** — shortcut slots cover the entire new tab page (default 12×6)
-- Hover any empty cell to reveal **+** and add a shortcut (name + URL)
+- Hover any empty cell to reveal **+** and add a shortcut (name + URL); toggle with the button above settings (bottom-right)
 - Filled slots show the site favicon and label
 - Hover a filled slot to remove it with **×**
 - **Settings** (bottom-right button):

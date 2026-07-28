@@ -11,8 +11,12 @@
     <div id="grid" class="grid" aria-label="Shortcut grid"></div>
   </main>
 
-  <button id="settings-btn" class="settings-btn" type="button" aria-label="Settings">
-  </button>
+  <div class="fab-stack">
+    <button id="hover-toggle-btn" class="fab-btn hover-toggle-btn is-active" type="button" aria-label="Toggle add shortcut on hover" aria-pressed="true">
+    </button>
+    <button id="settings-btn" class="fab-btn settings-btn" type="button" aria-label="Settings">
+    </button>
+  </div>
 
   <div id="modal" class="modal" hidden>
     <div class="modal-backdrop" data-action="cancel-add"></div>
