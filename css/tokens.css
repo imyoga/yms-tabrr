@@ -8,12 +8,16 @@
   --border: #d4dbe5;
   --page-bg: #e8eef4;
   --danger: #c0392b;
-  --slot-hover: rgba(26, 31, 46, 0.08);
-  --slot-outline: rgba(26, 31, 46, 0.18);
+  --slot-hover: rgba(26, 31, 46, 0.14);
+  --slot-outline: rgba(26, 31, 46, 0.32);
   --backdrop: rgba(26, 31, 46, 0.35);
-  --fab-bg: rgba(26, 31, 46, 0.12);
-  --fab-bg-hover: rgba(26, 31, 46, 0.2);
-  --remove-bg: rgba(26, 31, 46, 0.72);
+  --fab-bg: rgba(26, 31, 46, 0.2);
+  --fab-bg-hover: rgba(26, 31, 46, 0.32);
+  --fab-border: rgba(26, 31, 46, 0.18);
+  --fab-ring: #2d5a8e;
+  --ui-fg: #1a1f2e;
+  --ui-fg-muted: #4a5568;
+  --remove-bg: rgba(26, 31, 46, 0.78);
   --focus-ring: rgba(45, 90, 142, 0.35);
 
   /* Buttons */

@@ -11,6 +11,7 @@ import {
   isValidHexColor,
   readImageAsDataUrl,
 } from './utils.js';
+import { updateUiContrast } from './contrast.js';
 
 const els = {
   hoverToggleBtn: () => document.getElementById('hover-toggle-btn'),
@@ -75,7 +76,7 @@ function updateShortcutPreview() {
   }
 }
 
-export function applySettingsToDOM() {
+export async function applySettingsToDOM() {
   const settings = getSettings();
 
   document.body.style.backgroundColor = settings.bgColor;
@@ -85,11 +86,13 @@ export function applySettingsToDOM() {
     document.body.style.backgroundSize = 'cover';
     document.body.style.backgroundPosition = 'center';
     document.body.style.backgroundRepeat = 'no-repeat';
+    document.body.classList.add('has-bg-image');
   } else {
     document.body.style.backgroundImage = '';
     document.body.style.backgroundSize = '';
     document.body.style.backgroundPosition = '';
     document.body.style.backgroundRepeat = '';
+    document.body.classList.remove('has-bg-image');
   }
 
   document.documentElement.style.setProperty('--grid-cols', String(settings.gridColumns));
@@ -146,6 +149,11 @@ export function applySettingsToDOM() {
 
   updateBgImagePreview();
   updateShortcutPreview();
+
+  await updateUiContrast({
+    bgColor: settings.bgColor,
+    bgImage: settings.bgImage,
+  });
 }
 
 export function showSettingsSection(sectionName) {

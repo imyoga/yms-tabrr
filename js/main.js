@@ -129,7 +129,7 @@ async function init() {
   await loadShortcuts();
 
   setOpenAddModalCallback(openAddModal);
-  applySettingsToDOM();
+  await applySettingsToDOM();
   renderGrid();
 
   bindSettingsUI({
