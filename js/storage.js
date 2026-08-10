@@ -50,7 +50,7 @@ export function normalizeSettings(data) {
   return merged;
 }
 
-function normalizeShortcuts(data) {
+export function normalizeShortcuts(data) {
   if (!Array.isArray(data)) {
     return [];
   }

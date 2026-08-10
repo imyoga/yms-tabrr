@@ -122,6 +122,7 @@
           <button type="button" class="settings-nav-btn" data-section="layout" aria-selected="false">Layout</button>
           <button type="button" class="settings-nav-btn" data-section="shortcuts" aria-selected="false">Shortcuts</button>
           <button type="button" class="settings-nav-btn" data-section="behavior" aria-selected="false">Behavior</button>
+          <button type="button" class="settings-nav-btn" data-section="import-export" aria-selected="false">Import / Export</button>
         </nav>
 
         <div class="settings-content">
@@ -290,6 +291,30 @@
                   <span class="toggle-slider"></span>
                 </label>
               </div>
+            </div>
+          </section>
+
+          <section id="section-import-export" class="settings-section" hidden>
+            <h3 class="settings-section-title">Import / Export</h3>
+            <p class="settings-section-desc">Back up your settings, shortcuts, and custom images to use on another browser or device.</p>
+
+            <div class="settings-fields">
+              <div class="field">
+                <span class="field-label">Export</span>
+                <p class="settings-field-hint">Download a ZIP file with your background, grid layout, shortcut styles, and all shortcuts.</p>
+                <button id="export-backup-btn" type="button" class="btn btn-secondary btn-small">Export settings</button>
+              </div>
+
+              <div class="field">
+                <span class="field-label">Import</span>
+                <p class="settings-field-hint">Restore from a previously exported ZIP file. This replaces your current settings and shortcuts.</p>
+                <div class="file-input-row">
+                  <input id="import-backup-input" type="file" accept=".zip,application/zip" hidden>
+                  <label for="import-backup-input" class="btn btn-secondary btn-small">Import settings</label>
+                </div>
+              </div>
+
+              <p id="import-export-status" class="import-export-status" hidden role="status"></p>
             </div>
           </section>
         </div>

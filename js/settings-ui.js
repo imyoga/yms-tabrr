@@ -12,6 +12,7 @@ import {
   readImageAsDataUrl,
 } from './utils.js';
 import { updateUiContrast, applyShortcutColors } from './contrast.js';
+import { exportBackupZip, readBackupFromZip, applyBackup } from './backup.js';
 
 const els = {
   hoverToggleBtn: () => document.getElementById('hover-toggle-btn'),
@@ -42,6 +43,9 @@ const els = {
   clickBehaviorRadios: () => document.querySelectorAll('input[name="click-behavior"]'),
   settingsNavBtns: () => document.querySelectorAll('.settings-nav-btn'),
   settingsSections: () => document.querySelectorAll('.settings-section'),
+  exportBackupBtn: () => document.getElementById('export-backup-btn'),
+  importBackupInput: () => document.getElementById('import-backup-input'),
+  importExportStatus: () => document.getElementById('import-export-status'),
 };
 
 function updateBgImagePreview() {
@@ -384,6 +388,73 @@ export async function toggleEmptySlotHover() {
   await updateEmptySlotHover(!settings.emptySlotHover);
 }
 
+function setImportExportStatus(message, type = 'success') {
+  const statusEl = els.importExportStatus();
+  if (!statusEl) {
+    return;
+  }
+
+  statusEl.textContent = message;
+  statusEl.hidden = !message;
+  statusEl.classList.remove('is-success', 'is-error');
+  statusEl.classList.add(type === 'error' ? 'is-error' : 'is-success');
+}
+
+async function handleExportBackup() {
+  const exportBtn = els.exportBackupBtn();
+  if (!exportBtn) {
+    return;
+  }
+
+  exportBtn.disabled = true;
+  setImportExportStatus('');
+
+  try {
+    await exportBackupZip();
+    setImportExportStatus('Settings exported successfully.');
+  } catch (error) {
+    setImportExportStatus(
+      error instanceof Error ? error.message : 'Export failed. Please try again.',
+      'error'
+    );
+  } finally {
+    exportBtn.disabled = false;
+  }
+}
+
+async function handleImportBackup(file) {
+  const importInput = els.importBackupInput();
+  if (!file || !importInput) {
+    return;
+  }
+
+  setImportExportStatus('');
+
+  try {
+    const backup = await readBackupFromZip(file);
+    const confirmed = window.confirm(
+      'This will replace your current settings and shortcuts. Continue?'
+    );
+
+    if (!confirmed) {
+      importInput.value = '';
+      return;
+    }
+
+    await applyBackup(backup);
+    await applySettingsToDOM();
+    renderGrid();
+    setImportExportStatus('Settings imported successfully.');
+  } catch (error) {
+    setImportExportStatus(
+      error instanceof Error ? error.message : 'Import failed. Please try again.',
+      'error'
+    );
+  } finally {
+    importInput.value = '';
+  }
+}
+
 export function bindSettingsUI({ onOpenSettings, onCloseSettings }) {
   const settingsBtn = document.getElementById('settings-btn');
   const settingsModal = document.getElementById('settings-modal');
@@ -455,6 +526,15 @@ export function bindSettingsUI({ onOpenSettings, onCloseSettings }) {
       updateShortcutAutoColors(shortcutAutoColorsInput.checked);
     });
   }
+
+  els.exportBackupBtn()?.addEventListener('click', handleExportBackup);
+
+  els.importBackupInput()?.addEventListener('change', async () => {
+    const file = els.importBackupInput().files?.[0];
+    if (file) {
+      await handleImportBackup(file);
+    }
+  });
 
   settingsModal.addEventListener('click', (event) => {
     const target = event.target;

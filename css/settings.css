@@ -134,6 +134,27 @@
   gap: var(--space-6);
 }
 
+.settings-field-hint {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.import-export-status {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.import-export-status.is-success {
+  color: var(--text);
+}
+
+.import-export-status.is-error {
+  color: #b42318;
+}
+
 .bg-image-preview {
   margin-top: var(--space-3);
   border-radius: var(--radius-md);
